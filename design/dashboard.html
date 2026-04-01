@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+
+<html lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Editorial Cloud - 대시보드</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "error": "#ba1a1a",
+                        "primary-container": "#0057ff",
+                        "primary-fixed": "#dce1ff",
+                        "primary-fixed-dim": "#b6c4ff",
+                        "outline": "#737688",
+                        "on-tertiary-fixed": "#3a0a00",
+                        "outline-variant": "#c3c5d9",
+                        "surface-container": "#edeeef",
+                        "on-surface": "#191c1d",
+                        "on-secondary-fixed": "#001550",
+                        "on-tertiary-fixed-variant": "#862300",
+                        "surface-variant": "#e1e3e4",
+                        "on-primary-fixed": "#001550",
+                        "tertiary-fixed": "#ffdbd1",
+                        "background": "#f8f9fa",
+                        "on-secondary-container": "#263e89",
+                        "on-primary-fixed-variant": "#003ab2",
+                        "on-error-container": "#93000a",
+                        "surface-container-low": "#f3f4f5",
+                        "error-container": "#ffdad6",
+                        "on-error": "#ffffff",
+                        "secondary-container": "#97adff",
+                        "surface-tint": "#004ee7",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-fixed-dim": "#ffb59f",
+                        "inverse-on-surface": "#f0f1f2",
+                        "secondary-fixed": "#dce1ff",
+                        "surface-dim": "#d9dadb",
+                        "on-tertiary": "#ffffff",
+                        "on-tertiary-container": "#ffe3db",
+                        "on-primary": "#ffffff",
+                        "on-background": "#191c1d",
+                        "surface-container-high": "#e7e8e9",
+                        "tertiary": "#972800",
+                        "inverse-surface": "#2e3132",
+                        "on-secondary": "#ffffff",
+                        "primary": "#0043c8",
+                        "tertiary-container": "#c13600",
+                        "surface-bright": "#f8f9fa",
+                        "on-secondary-fixed-variant": "#2a418d",
+                        "surface": "#f8f9fa",
+                        "on-primary-container": "#e5e8ff",
+                        "secondary": "#445aa6",
+                        "surface-container-highest": "#e1e3e4",
+                        "secondary-fixed-dim": "#b6c4ff",
+                        "inverse-primary": "#b6c4ff",
+                        "on-surface-variant": "#434656"
+                    },
+                    fontFamily: {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #f8f9fa;
+            color: #191c1d;
+        }
+        .glass-effect {
+            backdrop-filter: blur(12px);
+            background: rgba(255, 255, 255, 0.7);
+        }
+    </style>
+</head>
+<body class="font-body selection:bg-primary-fixed-dim">
+<!-- SideNavBar -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-slate-50 dark:bg-slate-900 flex flex-col h-full p-4 gap-2 font-inter text-sm antialiased z-40">
+<div class="mb-8 px-2">
+<h1 class="font-manrope font-bold text-lg text-slate-900 dark:text-white tracking-tighter">Editorial Cloud</h1>
+<div class="mt-4 flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center overflow-hidden">
+<img alt="사용자 프로필" class="w-full h-full object-cover" data-alt="professional user avatar with a friendly expression and stylish glasses on a soft blue background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDxX_gNIObmM7qni7UfDqWoGIxvDi0FLaQKJlGT6dzMrEVtYpLE6LI5FRbSEy7kWoC-DBdiirF2gzyPIGWAdRSrJtF70e85eB3fmN5NX99oeokqlDMkpG92lb0jtdG1Z4sp72Og2lKlQLX0nrm8Ct-eB0SGZt8zUFxLD2aCDi7TQTJNUHewkwA1cQEAOgWZL_P3R3nEitRf0WXr_I1SntJS4XgY69zyLz6_lOAFVX8nTkHs4NfS7UBKi9V80MHCSkwdnWTYxYicEIM"/>
+</div>
+<div>
+<p class="font-semibold text-slate-900 dark:text-white leading-tight">내 서재</p>
+<p class="text-xs text-slate-500 dark:text-slate-400">Premium Plan</p>
+</div>
+</div>
+</div>
+<button class="w-full bg-primary bg-gradient-to-br from-primary to-primary-container text-on-primary py-3 rounded-xl font-semibold mb-6 shadow-lg shadow-primary/20 flex items-center justify-center gap-2 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-lg" data-icon="edit">edit</span>
+            새 노트 작성
+        </button>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 bg-white dark:bg-slate-800 text-blue-700 dark:text-blue-300 font-bold rounded-lg shadow-sm active:scale-98 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+                모든 노트
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-500 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="folder_open">folder_open</span>
+                폴더
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-500 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="sell">sell</span>
+                태그
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-500 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+                검색
+            </a>
+</nav>
+<div class="mt-auto border-t border-slate-200/60 dark:border-slate-800/60 pt-4 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+                설정
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+                도움말
+            </a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-64 min-h-screen bg-surface p-8 lg:p-12">
+<!-- Header / Search Section -->
+<header class="max-w-6xl mx-auto mb-12 flex flex-col md:flex-row md:items-center justify-between gap-6">
+<div>
+<h2 class="text-display-lg font-headline font-extrabold text-on-surface tracking-tight text-3xl mb-1">최근 문서</h2>
+<p class="text-on-surface-variant font-label text-sm">마지막으로 편집한 지적 자산들입니다.</p>
+</div>
+<div class="relative w-full md:w-96 group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors">search</span>
+<input class="w-full bg-surface-container-low border-none rounded-xl py-3.5 pl-12 pr-4 focus:ring-2 focus:ring-primary/20 text-on-surface placeholder:text-outline/60 transition-all font-body" placeholder="생각, 키워드, 날짜로 검색하세요" type="text"/>
+</div>
+</header>
+<!-- Bento Grid View -->
+<div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Featured Card (Large) -->
+<div class="md:col-span-2 lg:col-span-2 bg-surface-container-lowest rounded-2xl p-8 shadow-[0_20px_50px_rgba(0,67,200,0.04)] border border-outline-variant/10 relative overflow-hidden group cursor-pointer hover:shadow-xl transition-all duration-300">
+<div class="absolute top-0 right-0 p-6 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-8xl" data-icon="auto_awesome">auto_awesome</span>
+</div>
+<div class="flex items-center gap-2 text-primary font-bold text-xs tracking-widest uppercase mb-4">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                    중요 문서
+                </div>
+<h3 class="text-2xl font-headline font-bold text-on-surface mb-3 leading-tight">2024년 4분기 지적 자산 관리 전략</h3>
+<p class="text-on-surface-variant leading-relaxed font-body mb-6 line-clamp-2">클라우드 기반의 노트 시스템은 단순한 기록을 넘어 데이터 간의 유기적인 연결을 지향해야 합니다. 이를 위해 Editorial Cloud가 제안하는 새로운 메타데이터 아키텍처는...</p>
+<div class="flex flex-wrap gap-2">
+<span class="bg-surface-container text-on-surface-variant px-3 py-1 rounded-full text-xs font-medium">전략</span>
+<span class="bg-surface-container text-on-surface-variant px-3 py-1 rounded-full text-xs font-medium">아카이빙</span>
+<span class="bg-surface-container text-on-surface-variant px-3 py-1 rounded-full text-xs font-medium">4분기</span>
+</div>
+</div>
+<!-- Regular Note Card 1 -->
+<div class="bg-surface-container-lowest rounded-2xl p-6 shadow-sm border border-outline-variant/10 hover:shadow-md transition-all cursor-pointer">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-secondary-container/20 text-secondary rounded-lg">
+<span class="material-symbols-outlined" data-icon="article">article</span>
+</div>
+<span class="text-[10px] font-label text-outline/70">2시간 전</span>
+</div>
+<h3 class="text-lg font-headline font-bold text-on-surface mb-2">디자인 시스템 가이드라인</h3>
+<p class="text-sm text-on-surface-variant font-body mb-4 line-clamp-3">The Digital Curator 스타일을 적용하기 위한 구체적인 컬러 팔레트와 타이포그래피 규칙 모음...</p>
+<div class="flex gap-2">
+<span class="text-xs text-primary font-semibold">#Design</span>
+<span class="text-xs text-primary font-semibold">#UIUX</span>
+</div>
+</div>
+<!-- Image Note Card -->
+<div class="bg-surface-container-lowest rounded-2xl overflow-hidden shadow-sm border border-outline-variant/10 hover:shadow-md transition-all cursor-pointer group">
+<div class="h-32 bg-slate-200 relative">
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="close-up of fountain pen resting on a premium textured paper notebook with soft morning sunlight shadow" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAhOkoMPWww0XPf0qUtm5dAcilguj04iMeKFYIpof-f8EYB4uXk3PYBHhgVlVJV2PlKY3CCf2-ZzNfJS2Ioye1h7Jb1ILIkI7EaqNs45Xw7TuYyulazNyXoIqa5szFtywdUjvNTMNyy-ktqsL55fnTcdoCkq6XEhKcxH44xfYAiSo36WJQT-irPxVnVEiV66BmyzBEj6AAwdW3VyAoBWI1X7Ac-K1Ahy9SkczYiJNE6F82Tj5iVxW0r7szNeyn5-eVmbpMn1RBE09U"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
+</div>
+<div class="p-5">
+<h3 class="text-lg font-headline font-bold text-on-surface mb-2">미니멀리즘 글쓰기</h3>
+<p class="text-sm text-on-surface-variant font-body mb-2">불필요한 수식어를 제거하고 본질에 집중하는 방식에 대하여...</p>
+<div class="flex items-center gap-2 text-xs text-outline">
+<span class="material-symbols-outlined text-sm" data-icon="attachment">attachment</span>
+                        2개 첨부파일
+                    </div>
+</div>
+</div>
+<!-- Regular Note Card 2 -->
+<div class="bg-surface-container-lowest rounded-2xl p-6 shadow-sm border border-outline-variant/10 hover:shadow-md transition-all cursor-pointer">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-tertiary-container/10 text-tertiary rounded-lg">
+<span class="material-symbols-outlined" data-icon="lightbulb">lightbulb</span>
+</div>
+<span class="text-[10px] font-label text-outline/70">어제</span>
+</div>
+<h3 class="text-lg font-headline font-bold text-on-surface mb-2">창의적 아이디어 발상법</h3>
+<p class="text-sm text-on-surface-variant font-body mb-4 line-clamp-3">브레인스토밍의 한계를 극복하는 새로운 프레임워크 제안. 마인드맵과의 차별점은...</p>
+<div class="flex gap-2">
+<span class="bg-surface-container-high text-on-surface-variant px-2 py-0.5 rounded text-[10px] font-bold">IDEA</span>
+</div>
+</div>
+<!-- Regular Note Card 3 -->
+<div class="bg-surface-container-lowest rounded-2xl p-6 shadow-sm border border-outline-variant/10 hover:shadow-md transition-all cursor-pointer">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-primary-fixed text-primary rounded-lg">
+<span class="material-symbols-outlined" data-icon="list_alt">list_alt</span>
+</div>
+<span class="text-[10px] font-label text-outline/70">3일 전</span>
+</div>
+<h3 class="text-lg font-headline font-bold text-on-surface mb-2">프로젝트 To-Do 리스트</h3>
+<p class="text-sm text-on-surface-variant font-body mb-4 line-clamp-3">개발 서버 환경 구축, CI/CD 파이프라인 최적화, 보안 감사 체크리스트 완료...</p>
+<div class="w-full bg-surface-container-high h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-3/4"></div>
+</div>
+<p class="text-[10px] mt-2 text-outline font-medium">75% 진행됨</p>
+</div>
+</div>
+<!-- Empty State / New Section Suggestion (Glassmorphism) -->
+<div class="max-w-6xl mx-auto mt-12 glass-effect rounded-2xl p-10 flex flex-col items-center justify-center text-center border border-white/40">
+<div class="w-16 h-16 bg-white rounded-2xl flex items-center justify-center shadow-sm mb-6">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="cloud_upload">cloud_upload</span>
+</div>
+<h4 class="text-xl font-headline font-bold mb-2">다른 기기의 노트를 가져오시겠습니까?</h4>
+<p class="text-on-surface-variant max-w-md mb-8">Editorial Cloud는 모든 기기에서 실시간으로 동기화됩니다. 모바일이나 다른 웹 브라우저의 데이터를 연결하세요.</p>
+<button class="bg-surface-container-lowest border border-outline-variant/30 px-6 py-2.5 rounded-full font-semibold text-primary hover:bg-primary hover:text-white transition-all">
+                기기 연결하기
+            </button>
+</div>
+</main>
+<!-- Footer -->
+<footer class="ml-64 w-auto py-12 border-t border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-950 flex flex-col items-center gap-6 px-4 tonal-shift bg-surface-container-lowest">
+<div class="flex gap-8">
+<a class="font-inter text-xs tracking-wide text-slate-500 dark:text-slate-500 hover:text-slate-900 dark:hover:text-slate-200 transition-colors opacity-80 hover:opacity-100" href="#">문서</a>
+<a class="font-inter text-xs tracking-wide text-slate-500 dark:text-slate-500 hover:text-slate-900 dark:hover:text-slate-200 transition-colors opacity-80 hover:opacity-100" href="#">개인정보처리방침</a>
+<a class="font-inter text-xs tracking-wide text-slate-500 dark:text-slate-500 hover:text-slate-900 dark:hover:text-slate-200 transition-colors opacity-80 hover:opacity-100" href="#">고객지원</a>
+</div>
+<div class="flex items-center gap-4">
+<span class="font-manrope font-black text-slate-400">Editorial Cloud</span>
+<span class="text-slate-300 text-xs">|</span>
+<p class="font-inter text-xs tracking-wide text-slate-500 dark:text-slate-500">© 2024 Editorial Cloud. 모든 권리 보유.</p>
+</div>
+</footer>
+</body></html>

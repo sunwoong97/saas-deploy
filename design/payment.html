@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+
+<html class="light" lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Editorial Cloud - 구독 결제 페이지</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "error": "#ba1a1a",
+                        "primary-container": "#0057ff",
+                        "primary-fixed": "#dce1ff",
+                        "primary-fixed-dim": "#b6c4ff",
+                        "outline": "#737688",
+                        "on-tertiary-fixed": "#3a0a00",
+                        "outline-variant": "#c3c5d9",
+                        "surface-container": "#edeeef",
+                        "on-surface": "#191c1d",
+                        "on-secondary-fixed": "#001550",
+                        "on-tertiary-fixed-variant": "#862300",
+                        "surface-variant": "#e1e3e4",
+                        "on-primary-fixed": "#001550",
+                        "tertiary-fixed": "#ffdbd1",
+                        "background": "#f8f9fa",
+                        "on-secondary-container": "#263e89",
+                        "on-primary-fixed-variant": "#003ab2",
+                        "on-error-container": "#93000a",
+                        "surface-container-low": "#f3f4f5",
+                        "error-container": "#ffdad6",
+                        "on-error": "#ffffff",
+                        "secondary-container": "#97adff",
+                        "surface-tint": "#004ee7",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-fixed-dim": "#ffb59f",
+                        "inverse-on-surface": "#f0f1f2",
+                        "secondary-fixed": "#dce1ff",
+                        "surface-dim": "#d9dadb",
+                        "on-tertiary": "#ffffff",
+                        "on-tertiary-container": "#ffe3db",
+                        "on-primary": "#ffffff",
+                        "on-background": "#191c1d",
+                        "surface-container-high": "#e7e8e9",
+                        "tertiary": "#972800",
+                        "inverse-surface": "#2e3132",
+                        "on-secondary": "#ffffff",
+                        "primary": "#0043c8",
+                        "tertiary-container": "#c13600",
+                        "surface-bright": "#f8f9fa",
+                        "on-secondary-fixed-variant": "#2a418d",
+                        "surface": "#f8f9fa",
+                        "on-primary-container": "#e5e8ff",
+                        "secondary": "#445aa6",
+                        "surface-container-highest": "#e1e3e4",
+                        "secondary-fixed-dim": "#b6c4ff",
+                        "inverse-primary": "#b6c4ff",
+                        "on-surface-variant": "#434656"
+                    },
+                    fontFamily: {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body antialiased">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-white/80 dark:bg-slate-950/80 backdrop-blur-md shadow-sm dark:shadow-none">
+<div class="flex justify-between items-center px-8 py-4 max-w-7xl mx-auto">
+<div class="text-xl font-bold tracking-tighter text-blue-700 dark:text-blue-400 font-headline">
+                Editorial Cloud
+            </div>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-blue-700 dark:text-blue-400 font-bold border-b-2 border-blue-600 font-manrope tracking-tight" href="#">기능</a>
+<a class="text-slate-600 dark:text-slate-400 font-medium hover:text-blue-600 dark:hover:text-blue-300 transition-colors duration-200 font-manrope tracking-tight" href="#">가격</a>
+<a class="text-slate-600 dark:text-slate-400 font-medium hover:text-blue-600 dark:hover:text-blue-300 transition-colors duration-200 font-manrope tracking-tight" href="#">문의</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-slate-600 font-medium px-4 py-2 hover:opacity-80 transition-opacity">로그인</button>
+<button class="bg-primary bg-gradient-to-r from-primary to-primary-container text-white px-6 py-2 rounded-lg font-bold shadow-sm hover:shadow-md transition-all active:scale-95">시작하기</button>
+</div>
+</div>
+</nav>
+<main class="pt-32 pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+<!-- Header Section -->
+<header class="text-center mb-16">
+<h1 class="text-5xl md:text-6xl font-headline font-extrabold text-on-surface tracking-tight mb-6">
+                당신의 생각을 위한 <br/><span class="text-primary">완벽한 요금제</span>
+</h1>
+<p class="text-on-surface-variant text-lg max-w-2xl mx-auto mb-10">
+                개인적인 메모부터 대규모 지식 베이스까지, Editorial Cloud가 지원합니다. <br/>
+                당신에게 딱 맞는 계획을 선택하고 지금 바로 지적 성장을 시작하세요.
+            </p>
+<!-- Toggle -->
+<div class="flex items-center justify-center gap-4 mb-8">
+<span class="text-label-md font-medium text-on-surface-variant">월간 결제</span>
+<button class="relative w-14 h-7 bg-surface-container-high rounded-full p-1 transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-primary">
+<div class="absolute right-1 w-5 h-5 bg-primary rounded-full shadow-sm"></div>
+</button>
+<span class="text-label-md font-medium text-on-surface">연간 결제 <span class="text-primary font-bold ml-1">20% 할인</span></span>
+</div>
+</header>
+<!-- Pricing Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
+<!-- Tier 1: Free -->
+<div class="bg-surface-container-lowest p-8 rounded-xl flex flex-col transition-all duration-300 hover:shadow-xl hover:-translate-y-1 relative overflow-hidden group">
+<div class="mb-8">
+<h3 class="font-headline text-xl font-bold text-on-surface mb-2">Free</h3>
+<p class="text-on-surface-variant text-sm h-10">기본적인 아이디어 기록과 정리를 위한 시작점</p>
+</div>
+<div class="mb-8">
+<span class="text-4xl font-headline font-extrabold text-on-surface">₩0</span>
+<span class="text-on-surface-variant">/월</span>
+</div>
+<ul class="space-y-4 mb-10 flex-grow">
+<li class="flex items-center gap-3 text-sm text-on-surface">
+<span class="material-symbols-outlined text-primary text-lg">check_circle</span>
+                        무제한 로컬 노드
+                    </li>
+<li class="flex items-center gap-3 text-sm text-on-surface">
+<span class="material-symbols-outlined text-primary text-lg">check_circle</span>
+                        기본 마크다운 지원
+                    </li>
+<li class="flex items-center gap-3 text-sm text-on-surface">
+<span class="material-symbols-outlined text-primary text-lg">check_circle</span>
+                        2개 기기 동기화
+                    </li>
+<li class="flex items-center gap-3 text-sm text-on-surface-variant opacity-50">
+<span class="material-symbols-outlined text-lg">block</span>
+                        AI 글쓰기 비서
+                    </li>
+</ul>
+<button class="w-full py-3 rounded-lg border border-outline-variant text-on-surface font-bold hover:bg-surface-container-low transition-colors">
+                    무료로 시작하기
+                </button>
+</div>
+<!-- Tier 2: Pro (Featured) -->
+<div class="bg-surface-container-lowest p-8 rounded-xl flex flex-col transition-all duration-300 shadow-lg border-2 border-primary/20 scale-105 relative overflow-hidden">
+<div class="absolute top-0 right-0 bg-primary text-white text-[10px] font-bold px-3 py-1 rounded-bl-lg uppercase tracking-widest">Recommended</div>
+<div class="mb-8">
+<h3 class="font-headline text-xl font-bold text-on-surface mb-2">Pro</h3>
+<p class="text-on-surface-variant text-sm h-10">생산성을 극대화하고 지식을 체계적으로 관리하세요</p>
+</div>
+<div class="mb-8">
+<span class="text-4xl font-headline font-extrabold text-on-surface">₩12,000</span>
+<span class="text-on-surface-variant">/월</span>
+</div>
+<ul class="space-y-4 mb-10 flex-grow">
+<li class="flex items-center gap-3 text-sm text-on-surface">
+<span class="material-symbols-outlined text-primary text-lg" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                        모든 기기 무제한 동기화
+                    </li>
+<li class="flex items-center gap-3 text-sm text-on-surface">
+<span class="material-symbols-outlined text-primary text-lg" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                        AI 스마트 검색 및 자동 태깅
+                    </li>
+<li class="flex items-center gap-3 text-sm text-on-surface">
+<span class="material-symbols-outlined text-primary text-lg" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                        고급 그래프 시각화
+                    </li>
+<li class="flex items-center gap-3 text-sm text-on-surface">
+<span class="material-symbols-outlined text-primary text-lg" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                        10GB 클라우드 저장소
+                    </li>
+<li class="flex items-center gap-3 text-sm text-on-surface">
+<span class="material-symbols-outlined text-primary text-lg" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                        우선 순위 고객 지원
+                    </li>
+</ul>
+<button class="w-full py-3 rounded-lg bg-primary bg-gradient-to-r from-primary to-primary-container text-white font-bold shadow-md hover:shadow-lg transition-all active:scale-95">
+                    Pro 플랜 구독하기
+                </button>
+</div>
+<!-- Tier 3: Enterprise -->
+<div class="bg-surface-container-lowest p-8 rounded-xl flex flex-col transition-all duration-300 hover:shadow-xl hover:-translate-y-1 relative overflow-hidden group">
+<div class="mb-8">
+<h3 class="font-headline text-xl font-bold text-on-surface mb-2">Enterprise</h3>
+<p class="text-on-surface-variant text-sm h-10">팀과 조직을 위한 강력한 협업 및 보안 솔루션</p>
+</div>
+<div class="mb-8">
+<span class="text-4xl font-headline font-extrabold text-on-surface">₩45,000</span>
+<span class="text-on-surface-variant">/월</span>
+</div>
+<ul class="space-y-4 mb-10 flex-grow">
+<li class="flex items-center gap-3 text-sm text-on-surface">
+<span class="material-symbols-outlined text-primary text-lg">check_circle</span>
+                        실시간 공동 편집 및 워크스페이스
+                    </li>
+<li class="flex items-center gap-3 text-sm text-on-surface">
+<span class="material-symbols-outlined text-primary text-lg">check_circle</span>
+                        SSO 및 엔터프라이즈 보안 관리
+                    </li>
+<li class="flex items-center gap-3 text-sm text-on-surface">
+<span class="material-symbols-outlined text-primary text-lg">check_circle</span>
+                        커스텀 도메인 지원
+                    </li>
+<li class="flex items-center gap-3 text-sm text-on-surface">
+<span class="material-symbols-outlined text-primary text-lg">check_circle</span>
+                        무제한 저장소 및 데이터 보관
+                    </li>
+</ul>
+<button class="w-full py-3 rounded-lg border border-primary text-primary font-bold hover:bg-primary/5 transition-colors">
+                    영업팀에 문의하기
+                </button>
+</div>
+</div>
+<!-- Trust Section (Asymmetric Image & Text) -->
+<section class="mt-32 grid md:grid-cols-2 gap-16 items-center">
+<div class="relative">
+<div class="absolute -top-6 -left-6 w-32 h-32 bg-primary-container/10 rounded-full blur-3xl"></div>
+<div class="relative z-10 bg-surface-container-low rounded-2xl overflow-hidden aspect-video shadow-2xl">
+<img alt="Editorial Cloud Interface" class="w-full h-full object-cover" data-alt="Modern sleek software interface on a laptop screen showing clean typography and minimalist layout with blue accents in a sunlit office" src="https://lh3.googleusercontent.com/aida-public/AB6AXuATRNUgTrTsIMOXXPDFYz6YvRMrNrBCIxi6Fgh14D40x4GKn1ZrdQb4uWE6WtHF16XozF_76fxCBbyWgrMdj9odkiL-zpanQGywd1Z5v59XKL8o-y_hfDvuT7jsw2vVfhoSwtOqbU73M6NehS9vFZ9iR5wzXj1rpQdabIJjEoMNTTUof8R1xDzAd8fDTDCedHfTqMJQ1Xrmd1THwJFkBCEkiv_JayQMSLbxAtBgJpe3hgELNoTRsTOxxpkcyOXaGIfyzPCD68mL5yI"/>
+</div>
+</div>
+<div>
+<h2 class="text-3xl font-headline font-bold text-on-surface mb-6 leading-tight">지적 자산을 안전하게 보호하세요</h2>
+<p class="text-on-surface-variant mb-8 leading-relaxed">
+                    Editorial Cloud는 단순한 앱이 아닙니다. 군사용 등급의 AES-256 암호화를 통해 당신의 생각과 메모를 철저히 보호합니다. 모든 플랜에는 자동 백업과 버전 관리 기능이 포함되어 있어 데이터 유실 걱정 없이 창의성에만 집중할 수 있습니다.
+                </p>
+<div class="flex flex-wrap gap-4">
+<div class="flex items-center gap-2 px-4 py-2 bg-white rounded-full shadow-sm text-xs font-semibold text-on-surface-variant">
+<span class="material-symbols-outlined text-sm text-primary" style="font-variation-settings: 'FILL' 1;">security</span>
+                        종단간 암호화
+                    </div>
+<div class="flex items-center gap-2 px-4 py-2 bg-white rounded-full shadow-sm text-xs font-semibold text-on-surface-variant">
+<span class="material-symbols-outlined text-sm text-primary" style="font-variation-settings: 'FILL' 1;">sync</span>
+                        99.9% 가동시간 보장
+                    </div>
+<div class="flex items-center gap-2 px-4 py-2 bg-white rounded-full shadow-sm text-xs font-semibold text-on-surface-variant">
+<span class="material-symbols-outlined text-sm text-primary" style="font-variation-settings: 'FILL' 1;">cloud_done</span>
+                        실시간 클라우드 백업
+                    </div>
+</div>
+</div>
+</section>
+<!-- FAQ or Help Section -->
+<section class="mt-32 text-center">
+<h2 class="text-2xl font-headline font-bold text-on-surface mb-12">자주 묻는 질문</h2>
+<div class="max-w-3xl mx-auto grid gap-4 text-left">
+<div class="bg-surface-container-low p-6 rounded-xl">
+<h4 class="font-bold text-on-surface mb-2">언제든지 구독을 해지할 수 있나요?</h4>
+<p class="text-on-surface-variant text-sm">네, 결제 설정 페이지에서 언제든지 해지가 가능하며 다음 결제 주기에 반영됩니다.</p>
+</div>
+<div class="bg-surface-container-low p-6 rounded-xl">
+<h4 class="font-bold text-on-surface mb-2">교육용 할인이 제공되나요?</h4>
+<p class="text-on-surface-variant text-sm">학생 및 교육 종사자분들께는 50% 할인 혜택을 드리고 있습니다. 고객 지원으로 증빙 서류를 보내주세요.</p>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-12 border-t border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-950 tonal-shift bg-surface-container-lowest">
+<div class="flex flex-col items-center gap-6 px-4 max-w-7xl mx-auto">
+<div class="font-manrope font-black text-slate-400">Editorial Cloud</div>
+<div class="flex gap-8">
+<a class="text-slate-500 dark:text-slate-500 font-inter text-xs tracking-wide hover:text-slate-900 dark:hover:text-slate-200 transition-opacity opacity-80 hover:opacity-100" href="#">문서</a>
+<a class="text-slate-500 dark:text-slate-500 font-inter text-xs tracking-wide hover:text-slate-900 dark:hover:text-slate-200 transition-opacity opacity-80 hover:opacity-100" href="#">개인정보처리방침</a>
+<a class="text-slate-500 dark:text-slate-500 font-inter text-xs tracking-wide hover:text-slate-900 dark:hover:text-slate-200 transition-opacity opacity-80 hover:opacity-100" href="#">고객지원</a>
+</div>
+<p class="text-slate-500 dark:text-slate-500 font-inter text-xs tracking-wide">© 2024 Editorial Cloud. 모든 권리 보유.</p>
+</div>
+</footer>
+</body></html>

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+
+<html class="light" lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Editorial Cloud - 노트 생성 페이지</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "error": "#ba1a1a",
+                        "primary-container": "#0057ff",
+                        "primary-fixed": "#dce1ff",
+                        "primary-fixed-dim": "#b6c4ff",
+                        "outline": "#737688",
+                        "on-tertiary-fixed": "#3a0a00",
+                        "outline-variant": "#c3c5d9",
+                        "surface-container": "#edeeef",
+                        "on-surface": "#191c1d",
+                        "on-secondary-fixed": "#001550",
+                        "on-tertiary-fixed-variant": "#862300",
+                        "surface-variant": "#e1e3e4",
+                        "on-primary-fixed": "#001550",
+                        "tertiary-fixed": "#ffdbd1",
+                        "background": "#f8f9fa",
+                        "on-secondary-container": "#263e89",
+                        "on-primary-fixed-variant": "#003ab2",
+                        "on-error-container": "#93000a",
+                        "surface-container-low": "#f3f4f5",
+                        "error-container": "#ffdad6",
+                        "on-error": "#ffffff",
+                        "secondary-container": "#97adff",
+                        "surface-tint": "#004ee7",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-fixed-dim": "#ffb59f",
+                        "inverse-on-surface": "#f0f1f2",
+                        "secondary-fixed": "#dce1ff",
+                        "surface-dim": "#d9dadb",
+                        "on-tertiary": "#ffffff",
+                        "on-tertiary-container": "#ffe3db",
+                        "on-primary": "#ffffff",
+                        "on-background": "#191c1d",
+                        "surface-container-high": "#e7e8e9",
+                        "tertiary": "#972800",
+                        "inverse-surface": "#2e3132",
+                        "on-secondary": "#ffffff",
+                        "primary": "#0043c8",
+                        "tertiary-container": "#c13600",
+                        "surface-bright": "#f8f9fa",
+                        "on-secondary-fixed-variant": "#2a418d",
+                        "surface": "#f8f9fa",
+                        "on-primary-container": "#e5e8ff",
+                        "secondary": "#445aa6",
+                        "surface-container-highest": "#e1e3e4",
+                        "secondary-fixed-dim": "#b6c4ff",
+                        "inverse-primary": "#b6c4ff",
+                        "on-surface-variant": "#434656"
+                    },
+                    fontFamily: {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" },
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .font-manrope { font-family: 'Manrope', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface antialiased overflow-hidden">
+<!-- SideNavBar Anchor -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-slate-50 dark:bg-slate-900 flex flex-col h-full p-4 gap-2 z-40 hidden md:flex transition-all duration-200">
+<div class="mb-6 px-2">
+<h1 class="font-manrope font-bold text-lg text-slate-900 dark:text-white">Editorial Cloud</h1>
+<p class="text-xs text-slate-500 font-medium">Premium Plan</p>
+</div>
+<button class="flex items-center gap-3 px-4 py-3 bg-primary text-on-primary rounded-xl mb-6 shadow-sm active:scale-95 transition-all">
+<span class="material-symbols-outlined" data-icon="edit">edit</span>
+<span class="font-semibold text-sm">새 노트 작성</span>
+</button>
+<nav class="flex-1 flex flex-col gap-1">
+<!-- Active State determined: User is in the editor, logically "모든 노트" or a sub-action -->
+<a class="flex items-center gap-3 px-3 py-2 bg-white dark:bg-slate-800 text-blue-700 dark:text-blue-300 font-bold rounded-lg shadow-sm active:scale-98 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+<span class="text-sm">모든 노트</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 hover:translate-x-1 transition-transform duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="folder_open">folder_open</span>
+<span class="text-sm">폴더</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 hover:translate-x-1 transition-transform duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="sell">sell</span>
+<span class="text-sm">태그</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 hover:translate-x-1 transition-transform duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+<span class="text-sm">검색</span>
+</a>
+</nav>
+<div class="mt-auto border-t border-slate-200 dark:border-slate-800 pt-4 flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="text-sm">설정</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="text-sm">도움말</span>
+</a>
+<div class="flex items-center gap-3 mt-4 px-2">
+<div class="w-8 h-8 rounded-full overflow-hidden bg-slate-200">
+<img alt="사용자 프로필" data-alt="professional portrait of a creative individual in a minimalist studio setting with soft natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDQwoqIeJ7GIT-UJXfAmwOpXacWZJ3lwski0lSfWdRnGQ99Y3UkEKymCqqyYuStNo2eOLat90ODGbU8EhkfaGE7dD_8ZNFhudYbb3xbmaU00W4mNonfDX6X5LHVx1xfr9axRjv3O1cIa-pJjPDDq9yBNpagkd8nYOgJ_kMvi1QFfzYjeb2NGb4gmDRpzAM9zSqJjK-LhcjwikPRu78BCJk9fm8T75ZdHafPUYKUrV_cVgbSOPbw9fs3-8Tw9AMzLn4RMEAo_kgzVM8"/>
+</div>
+<div class="flex flex-col">
+<span class="text-xs font-bold text-slate-900 dark:text-white">내 서재</span>
+<span class="text-[10px] text-slate-400">Premium User</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Canvas Area -->
+<main class="md:ml-64 h-screen flex flex-col bg-surface-container-lowest relative">
+<!-- Editor Top Header (Sticky) -->
+<header class="h-16 flex items-center justify-between px-8 bg-surface-container-lowest/80 backdrop-blur-md z-30 transition-all duration-300">
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2 text-slate-400 text-sm">
+<span class="material-symbols-outlined text-sm" data-icon="cloud_done">cloud_done</span>
+<span class="font-medium">모든 변경사항 저장됨</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-colors active:scale-95">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-colors active:scale-95">
+<span class="material-symbols-outlined" data-icon="star">star</span>
+</button>
+<div class="h-4 w-px bg-outline-variant mx-2"></div>
+<button class="flex items-center gap-2 px-4 py-2 bg-surface-container-high text-on-surface font-semibold rounded-lg hover:bg-surface-container-highest transition-all active:scale-95 text-sm">
+<span class="material-symbols-outlined text-base" data-icon="share">share</span>
+                    공유하기
+                </button>
+</div>
+</header>
+<!-- Main Editor Body -->
+<div class="flex-1 overflow-y-auto no-scrollbar px-8 py-12 flex justify-center">
+<div class="w-full max-w-3xl animate-in fade-in slide-in-from-bottom-4 duration-700">
+<!-- Formatting Toolbar (Contextual) -->
+<div class="flex items-center gap-1 mb-8 p-1.5 bg-surface-container-low rounded-xl w-fit sticky top-0 shadow-sm transition-all">
+<button class="p-2 hover:bg-surface-container-lowest rounded-lg transition-colors group" title="Bold">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors" data-icon="format_bold">format_bold</span>
+</button>
+<button class="p-2 hover:bg-surface-container-lowest rounded-lg transition-colors group" title="Italic">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors" data-icon="format_italic">format_italic</span>
+</button>
+<button class="p-2 hover:bg-surface-container-lowest rounded-lg transition-colors group" title="List">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors" data-icon="format_list_bulleted">format_list_bulleted</span>
+</button>
+<button class="p-2 hover:bg-surface-container-lowest rounded-lg transition-colors group" title="Quote">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors" data-icon="format_quote">format_quote</span>
+</button>
+<div class="w-px h-4 bg-outline-variant mx-1"></div>
+<button class="p-2 hover:bg-surface-container-lowest rounded-lg transition-colors group" title="Link">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors" data-icon="link">link</span>
+</button>
+<button class="p-2 hover:bg-surface-container-lowest rounded-lg transition-colors group" title="Image">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors" data-icon="image">image</span>
+</button>
+</div>
+<!-- Note Header -->
+<div class="space-y-6">
+<input class="w-full bg-transparent border-none focus:ring-0 text-4xl font-headline font-extrabold text-on-surface placeholder:text-surface-variant tracking-tight p-0 selection:bg-primary-fixed" placeholder="노트 제목을 입력하세요..." type="text"/>
+<!-- Tag Area -->
+<div class="flex flex-wrap items-center gap-2">
+<div class="flex items-center gap-1.5 px-3 py-1 bg-surface-container rounded-full text-xs font-semibold text-on-surface-variant hover:bg-primary-fixed hover:text-primary transition-colors cursor-pointer group">
+<span class="material-symbols-outlined text-sm" data-icon="tag">tag</span>
+                            아이디어
+                        </div>
+<div class="flex items-center gap-1.5 px-3 py-1 bg-surface-container rounded-full text-xs font-semibold text-on-surface-variant hover:bg-primary-fixed hover:text-primary transition-colors cursor-pointer group">
+<span class="material-symbols-outlined text-sm" data-icon="tag">tag</span>
+                            2024년 프로젝트
+                        </div>
+<button class="w-7 h-7 flex items-center justify-center rounded-full bg-surface-container hover:bg-outline-variant transition-colors group">
+<span class="material-symbols-outlined text-sm text-on-surface-variant" data-icon="add">add</span>
+</button>
+</div>
+<!-- Editor Canvas -->
+<div class="mt-12 text-lg text-on-surface font-body leading-relaxed min-h-[500px] outline-none placeholder:text-surface-variant selection:bg-primary-fixed" contenteditable="true" data-placeholder="생각을 자유롭게 기록해 보세요...">
+                        여기에 내용을 입력하세요. Editorial Cloud는 당신의 모든 지적 흐름을 완벽하게 담아냅니다. 우측의 도구를 사용하거나 단축키를 활용해 보세요.
+                        <br/><br/>
+                        지식의 가치는 기록에서 시작됩니다.
+                    </div>
+</div>
+</div>
+</div>
+<!-- Floating Action or Utility Corner -->
+<div class="absolute bottom-8 right-8 flex flex-col gap-4">
+<button class="w-14 h-14 bg-primary text-on-primary rounded-full shadow-xl flex items-center justify-center hover:scale-105 active:scale-95 transition-all group overflow-hidden relative">
+<div class="absolute inset-0 bg-gradient-to-tr from-primary to-primary-container opacity-50"></div>
+<span class="material-symbols-outlined relative z-10" data-icon="bolt">bolt</span>
+</button>
+</div>
+</main>
+<!-- Mobile Navigation Shell (BottomNavBar Fallback) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full bg-white dark:bg-slate-900 flex justify-around items-center py-4 z-50 border-t-0 shadow-[0_-4px_12px_rgba(0,0,0,0.05)]">
+<a class="flex flex-col items-center gap-1 text-blue-700 dark:text-blue-400" href="#">
+<span class="material-symbols-outlined" data-icon="description" style="font-variation-settings: 'FILL' 1;">description</span>
+<span class="text-[10px] font-bold">노트</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400" href="#">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+<span class="text-[10px]">검색</span>
+</a>
+<div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center -mt-8 shadow-lg text-white">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+</div>
+<a class="flex flex-col items-center gap-1 text-slate-400" href="#">
+<span class="material-symbols-outlined" data-icon="sell">sell</span>
+<span class="text-[10px]">태그</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="text-[10px]">설정</span>
+</a>
+</nav>
+</body></html>
