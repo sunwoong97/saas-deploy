@@ -1,18 +1,25 @@
 import Link from "next/link";
 import { PlanBadge } from "@/components/shared/PlanBadge";
 import { SectionBadge } from "@/components/shared/SectionBadge";
+import { resolvePlanDefinition, type PlanCode } from "@/core/domain/plans";
 import { type UserProfile } from "@/core/domain/entities/User";
+
+export type PaymentDoneSummary = {
+  planCode: PlanCode;
+  amount: number;
+  nextBillingDateLabel?: string | null;
+  paymentMethodLabel?: string;
+  receiptUrl?: string | null;
+};
 
 type PaymentDoneContentProps = {
   profile: UserProfile;
-  result?: { success: boolean; error?: string };
+  result?: {
+    success: boolean;
+    error?: string;
+    summary?: PaymentDoneSummary;
+  };
 };
-
-const invoiceItems = [
-  { label: "결제 상태", value: "승인됨" },
-  { label: "다음 결제일", value: "2026년 5월 1일" },
-  { label: "결제 수단", value: "토스페이먼츠" },
-] as const;
 
 const trustItems = [
   {
@@ -32,6 +39,18 @@ export function PaymentDoneContent({
   result,
 }: PaymentDoneContentProps) {
   const isSuccess = result?.success !== false;
+  const summary = result?.summary;
+  const planDefinition = resolvePlanDefinition(summary?.planCode);
+  const invoiceItems = [
+    { label: "결제 상태", value: "승인됨" },
+    ...(summary?.nextBillingDateLabel
+      ? [{ label: "다음 결제일", value: summary.nextBillingDateLabel }]
+      : []),
+    {
+      label: "결제 수단",
+      value: summary?.paymentMethodLabel ?? "토스페이먼츠",
+    },
+  ] as const;
 
   return (
     <section className="flex flex-1 items-center justify-center px-4 py-20 sm:px-6">
@@ -81,15 +100,15 @@ export function PaymentDoneContent({
                 <div>
                   <SectionBadge variant="primary">활성화된 플랜</SectionBadge>
                   <h2 className="mt-2 font-headline text-2xl font-bold text-[var(--color-on-surface)]">
-                    <PlanBadge planCode="pro" />
+                    <PlanBadge planCode={summary?.planCode ?? "pro"} />
                   </h2>
                 </div>
                 <div className="text-right">
                   <span className="font-headline text-3xl font-black text-[var(--color-on-surface)]">
-                    ₩2,900
+                    ₩{(summary?.amount ?? planDefinition.price).toLocaleString()}
                   </span>
                   <span className="block text-sm text-[var(--color-on-surface-variant)]">
-                    / 월
+                    {planDefinition.cadence}
                   </span>
                 </div>
               </div>
@@ -152,14 +171,16 @@ export function PaymentDoneContent({
             {isSuccess ? "대시보드로 이동하기" : "결제 다시 시도하기"}
           </Link>
 
-          {isSuccess ? (
-            <button
+          {isSuccess && summary?.receiptUrl ? (
+            <a
               className="inline-flex items-center gap-2 text-sm font-medium text-[var(--color-on-surface-variant)] transition-colors hover:text-[var(--color-primary)]"
-              type="button"
+              href={summary.receiptUrl}
+              rel="noreferrer"
+              target="_blank"
             >
               <span aria-hidden="true">↓</span>
               영수증 보기 및 다운로드
-            </button>
+            </a>
           ) : null}
         </div>
       </div>

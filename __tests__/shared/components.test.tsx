@@ -79,7 +79,7 @@ describe("shared components", () => {
       </div>,
     );
 
-    expect(screen.getByText("\uC2A4\uD0C0\uD130 \uD50C\uB79C")).toBeInTheDocument();
+    expect(screen.getByText("Starter \uD50C\uB79C")).toBeInTheDocument();
     expect(screen.getByText("\uAE40")).toBeInTheDocument();
     expect(screen.getAllByText("\uBB34\uC81C\uD55C \uB3D9\uAE30\uD654").length).toBeGreaterThan(0);
     expect(screen.getByText("\uC2E0\uADDC \uBC84\uC804 2.0")).toBeInTheDocument();
@@ -91,7 +91,7 @@ describe("shared components", () => {
       ),
     ).toBeInTheDocument();
     expect(screen.getAllByText("Editorial Cloud").length).toBeGreaterThanOrEqual(1);
-    expect(screen.getByText("\uD504\uB9AC\uBBF8\uC5C4 \uD50C\uB79C")).toBeInTheDocument();
+    expect(screen.getByText("Pro \uD50C\uB79C")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "\uCD9C\uC2DC \uACC4\uD68D" })).toHaveAttribute(
       "href",
       "/notes/note-2",
