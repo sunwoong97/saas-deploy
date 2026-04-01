@@ -38,7 +38,7 @@ describe("payment done page", () => {
     mockGetCurrentUser.mockReset();
   });
 
-  it("renders success content", () => {
+  it("renders success content from the payment summary", () => {
     render(
       <PaymentDoneContent
         profile={{
@@ -46,6 +46,16 @@ describe("payment done page", () => {
           display_name: "Kim Editor",
           email: "kim@example.com",
           avatar_url: null,
+        }}
+        result={{
+          success: true,
+          summary: {
+            planCode: "enterprise",
+            amount: 50000,
+            nextBillingDateLabel: "2026년 5월 1일",
+            paymentMethodLabel: "토스페이먼츠",
+            receiptUrl: "https://example.com/receipt",
+          },
         }}
       />,
     );
@@ -57,8 +67,8 @@ describe("payment done page", () => {
       }),
     ).toBeInTheDocument();
     expect(screen.getByText(/Kim Editor/)).toBeInTheDocument();
-    expect(screen.getAllByText("프리미엄 플랜").length).toBeGreaterThan(0);
-    expect(screen.getByText("₩2,900")).toBeInTheDocument();
+    expect(screen.getAllByText("Enterprise 플랜").length).toBeGreaterThan(0);
+    expect(screen.getByText("₩50,000")).toBeInTheDocument();
     expect(screen.getByText("승인됨")).toBeInTheDocument();
     expect(
       screen.getByRole("link", {
@@ -66,10 +76,10 @@ describe("payment done page", () => {
       }),
     ).toHaveAttribute("href", "/dashboard");
     expect(
-      screen.getByRole("button", {
+      screen.getByRole("link", {
         name: "영수증 보기 및 다운로드",
       }),
-    ).toBeInTheDocument();
+    ).toHaveAttribute("href", "https://example.com/receipt");
   });
 
   it("redirects anonymous users outside development", async () => {

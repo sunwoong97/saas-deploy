@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { loadTossPayments } from "@tosspayments/tosspayments-sdk";
 import { FeatureCheckItem } from "@/components/shared/FeatureCheckItem";
 import { SectionBadge } from "@/components/shared/SectionBadge";
+import { PLAN_DEFINITIONS, type PlanCode } from "@/core/domain/plans";
 import { type UserProfile } from "@/core/domain/entities/User";
 import { type WorkspaceSummary } from "@/core/domain/entities/Workspace";
 
@@ -11,8 +12,6 @@ type PaymentContentProps = {
   profile: UserProfile;
   workspace: WorkspaceSummary;
 };
-
-type PlanId = "free" | "pro" | "enterprise";
 
 type PaymentClientLike = {
   requestBillingAuth(input: {
@@ -45,39 +44,18 @@ const clientKey =
 const plans = [
   {
     id: "free" as const,
-    name: "Starter",
-    price: 0,
-    priceLabel: "무료",
-    cadence: "/ 월",
-    description: "기본 문서 정리와 초안 관리를 위한 시작 플랜입니다.",
-    features: ["로컬 초안 저장", "기본 편집 도구", "기기 2대 동기화"],
     featured: false,
+    ...PLAN_DEFINITIONS.free,
   },
   {
     id: "pro" as const,
-    name: "Pro",
-    price: 2900,
-    priceLabel: "₩2,900",
-    cadence: "/ 월",
-    description:
-      "결제 완료 직후 노트 조회, 생성, 수정, 삭제 권한이 즉시 열리는 메인 플랜입니다.",
-    features: [
-      "노트 조회, 생성, 수정, 삭제",
-      "모든 기기 동기화",
-      "AI 요약 및 추천",
-      "10GB 클라우드 저장소",
-    ],
     featured: true,
+    ...PLAN_DEFINITIONS.pro,
   },
   {
     id: "enterprise" as const,
-    name: "Enterprise",
-    price: 50000,
-    priceLabel: "₩50,000",
-    cadence: "/ 사용자",
-    description: "보안, 권한, 운영 관리가 중요한 조직을 위한 플랜입니다.",
-    features: ["실시간 공동 편집", "SSO 및 세분화 권한", "감사 로그", "전용 지원"],
     featured: false,
+    ...PLAN_DEFINITIONS.enterprise,
   },
 ] as const;
 
@@ -87,6 +65,7 @@ function toAttemptStatus(code?: string) {
   }
 
   const upperCode = code.toUpperCase();
+
   if (upperCode.includes("CANCEL") || upperCode.includes("REJECT")) {
     return "cancelled" as const;
   }
@@ -97,6 +76,7 @@ function toAttemptStatus(code?: string) {
 function extractPaymentError(error: unknown): PaymentErrorState {
   if (error instanceof Error) {
     const payload = error as Error & { code?: string };
+
     return {
       code: typeof payload.code === "string" ? payload.code : undefined,
       message: payload.message || "알 수 없는 오류가 발생했습니다.",
@@ -105,6 +85,7 @@ function extractPaymentError(error: unknown): PaymentErrorState {
 
   if (typeof error === "object" && error !== null) {
     const payload = error as Record<string, unknown>;
+
     return {
       code: typeof payload.code === "string" ? payload.code : undefined,
       message:
@@ -120,7 +101,7 @@ function extractPaymentError(error: unknown): PaymentErrorState {
 }
 
 export function PaymentContent({ profile, workspace }: PaymentContentProps) {
-  const [selectedPlanId, setSelectedPlanId] = useState<PlanId>("pro");
+  const [selectedPlanId, setSelectedPlanId] = useState<PlanCode>("pro");
   const [paymentClient, setPaymentClient] = useState<PaymentClientLike | null>(
     null,
   );
@@ -157,7 +138,8 @@ export function PaymentContent({ profile, workspace }: PaymentContentProps) {
     };
   }, [profile.id]);
 
-  const selectedPlan = plans.find((plan) => plan.id === selectedPlanId) ?? plans[1];
+  const selectedPlan =
+    plans.find((plan) => plan.id === selectedPlanId) ?? plans[1];
   const safeCustomerName =
     typeof profile.display_name === "string" &&
     profile.display_name.trim().length > 0 &&
@@ -199,7 +181,7 @@ export function PaymentContent({ profile, workspace }: PaymentContentProps) {
 
     if (!response.ok) {
       const payload = (await response.json()) as { error?: string };
-      throw new Error(payload.error ?? "Failed to create payment attempt");
+      throw new Error(payload.error ?? "결제 시도 생성에 실패했습니다.");
     }
 
     return (await response.json()) as PaymentAttemptResponse;
@@ -222,7 +204,7 @@ export function PaymentContent({ profile, workspace }: PaymentContentProps) {
         method: "CARD",
         flowMode: "DEFAULT",
         windowTarget: "self",
-        orderName: `Editorial Cloud ${selectedPlan.name} 플랜`,
+        orderName: `${selectedPlan.paymentOrderName} 플랜`,
         customerName: safeCustomerName,
         customerEmail: profile.email ?? undefined,
         successUrl: `${window.location.origin}/payment/done?attemptId=${attempt.id}&workspaceId=${workspace.id}&planCode=${selectedPlanId}&orderId=${attempt.orderId}&amount=${selectedPlan.price}`,

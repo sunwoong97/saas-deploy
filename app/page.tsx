@@ -2,6 +2,7 @@ import Link from "next/link";
 import { FeatureCheckItem } from "@/components/shared/FeatureCheckItem";
 import { PricingCard } from "@/components/shared/PricingCard";
 import { SectionBadge } from "@/components/shared/SectionBadge";
+import { PLAN_DEFINITIONS } from "@/core/domain/plans";
 import { getCurrentUser } from "@/lib/auth";
 
 const heroImage =
@@ -20,18 +21,18 @@ type PricingPlan = {
 
 const pricingPlans: PricingPlan[] = [
   {
-    title: "Starter",
-    price: "무료",
-    cadence: "/ 월",
+    title: PLAN_DEFINITIONS.free.name,
+    price: PLAN_DEFINITIONS.free.priceLabel,
+    cadence: PLAN_DEFINITIONS.free.cadence,
     features: ["기본 문서 정리", "기기 2대 동기화", "기본 공유 링크"],
     ctaHref: "/auth",
     ctaLabel: "무료로 시작하기",
     mostPopular: false,
   },
   {
-    title: "Premium",
-    price: "₩9,000",
-    cadence: "/ 월",
+    title: PLAN_DEFINITIONS.pro.name,
+    price: PLAN_DEFINITIONS.pro.priceLabel,
+    cadence: PLAN_DEFINITIONS.pro.cadence,
     features: [
       "모든 기기 동기화",
       "AI 요약과 연결 추천",
@@ -39,12 +40,13 @@ const pricingPlans: PricingPlan[] = [
       "결제 완료 후 노트 권한 활성화",
     ],
     ctaHref: "/payment",
-    ctaLabel: "프리미엄 결제하기",
+    ctaLabel: "Pro 결제하기",
     mostPopular: true,
   },
   {
-    title: "Enterprise",
-    price: "맞춤 견적",
+    title: PLAN_DEFINITIONS.enterprise.name,
+    price: PLAN_DEFINITIONS.enterprise.priceLabel,
+    cadence: PLAN_DEFINITIONS.enterprise.cadence,
     features: ["실시간 공동 편집", "SSO", "보안 정책 지원"],
     ctaHref: "mailto:support@editorial.cloud",
     ctaLabel: "도입 문의하기",

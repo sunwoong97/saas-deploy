@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function Footer() {
   return (
     <footer className="mt-auto border-t border-slate-100 bg-white py-12">
@@ -6,13 +8,13 @@ export default function Footer() {
           Editorial Cloud
         </div>
         <div className="flex gap-8">
-          <a className="landing-footer-link" href="#">
-            문서
-          </a>
-          <a className="landing-footer-link" href="#">
+          <Link className="landing-footer-link" href="/terms">
+            이용약관
+          </Link>
+          <Link className="landing-footer-link" href="/privacy">
             개인정보처리방침
-          </a>
-          <a className="landing-footer-link" href="#">
+          </Link>
+          <a className="landing-footer-link" href="mailto:support@editorial.cloud">
             고객지원
           </a>
         </div>

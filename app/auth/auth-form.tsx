@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useActionState, useState } from "react";
 import {
   signInWithApple,
@@ -323,13 +324,16 @@ export function AuthForm({
       <div className="mt-12 text-center">
         <p className="text-xs leading-loose text-[var(--color-outline)]">
           로그인함으로써 귀하는 Editorial Cloud의 <br />
-          <a className="underline hover:text-[var(--color-on-surface)]" href="#">
+          <Link className="underline hover:text-[var(--color-on-surface)]" href="/terms">
             이용약관
-          </a>{" "}
+          </Link>{" "}
           및{" "}
-          <a className="underline hover:text-[var(--color-on-surface)]" href="#">
+          <Link
+            className="underline hover:text-[var(--color-on-surface)]"
+            href="/privacy"
+          >
             개인정보처리방침
-          </a>
+          </Link>
           에 동의하게 됩니다.
         </p>
       </div>

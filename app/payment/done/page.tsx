@@ -1,6 +1,11 @@
 import { redirect } from "next/navigation";
-import { PaymentDoneContent } from "@/app/payment/done/payment-done-content";
+import {
+  PaymentDoneContent,
+  type PaymentDoneSummary,
+} from "@/app/payment/done/payment-done-content";
+import { addMonthsToIsoTimestamp } from "@/core/application/time-zone";
 import { type UserProfile } from "@/core/domain/entities/User";
+import { resolvePlanDefinition, type PlanCode } from "@/core/domain/plans";
 import { createDevelopmentUser, getCurrentUser } from "@/lib/auth";
 
 function deriveDisplayName(user: Awaited<ReturnType<typeof getCurrentUser>>) {
@@ -50,17 +55,63 @@ function toProfile(
 }
 
 function getPlanBillingDetails(planCode?: string) {
-  if (planCode === "enterprise") {
-    return {
-      amount: 50000,
-      orderName: "Editorial Cloud Enterprise",
-    };
-  }
+  const plan = resolvePlanDefinition(planCode);
 
   return {
-    amount: 2900,
-    orderName: "Editorial Cloud Pro",
+    amount: plan.price,
+    orderName: plan.paymentOrderName,
   };
+}
+
+function formatBillingDateLabel(value?: string | null) {
+  if (!value) {
+    return null;
+  }
+
+  const date = new Date(value);
+
+  if (Number.isNaN(date.getTime())) {
+    return null;
+  }
+
+  return new Intl.DateTimeFormat("ko-KR", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  }).format(date);
+}
+
+function buildPaymentDoneSummary(input: {
+  planCode?: string;
+  amount: number;
+  approvedAt?: string | null;
+  receiptUrl?: string | null;
+}): PaymentDoneSummary {
+  const resolvedPlan = resolvePlanDefinition(input.planCode);
+
+  return {
+    planCode: resolvedPlan.code,
+    amount: input.amount,
+    nextBillingDateLabel: input.approvedAt
+      ? formatBillingDateLabel(addMonthsToIsoTimestamp(input.approvedAt, 1))
+      : null,
+    paymentMethodLabel: "토스페이먼츠",
+    receiptUrl: input.receiptUrl ?? null,
+  };
+}
+
+function extractReceiptUrl(payload: Record<string, unknown>) {
+  const receipt = payload.receipt;
+
+  if (
+    typeof receipt === "object" &&
+    receipt !== null &&
+    typeof (receipt as { url?: unknown }).url === "string"
+  ) {
+    return (receipt as { url: string }).url;
+  }
+
+  return null;
 }
 
 export default async function PaymentDonePage({
@@ -86,7 +137,9 @@ export default async function PaymentDonePage({
     : planDetails.amount;
   const workspaceId = params.workspaceId as string | undefined;
 
-  let confirmResult: { success: boolean; error?: string } | null = null;
+  let confirmResult:
+    | { success: boolean; error?: string; summary?: PaymentDoneSummary }
+    | null = null;
 
   if (currentUser && attemptId && currentUser.id !== "test-user-id") {
     try {
@@ -104,7 +157,13 @@ export default async function PaymentDonePage({
         );
 
         if (existingAttempt?.status === "succeeded") {
-          confirmResult = { success: true };
+          confirmResult = {
+            success: true,
+            summary: buildPaymentDoneSummary({
+              planCode: planCode as PlanCode | undefined,
+              amount,
+            }),
+          };
         }
       }
 
@@ -118,20 +177,32 @@ export default async function PaymentDonePage({
         workspaceId &&
         planCode
       ) {
-        await issueBillingKeyAndChargeFirstPaymentUseCase.execute({
-          attemptId,
-          userId: currentUser.id,
-          workspaceId,
-          planCode,
-          authKey,
-          customerKey,
-          orderId,
-          orderName: planDetails.orderName,
-          amount,
-          customerEmail: currentUser.email ?? undefined,
-          customerName: deriveDisplayName(currentUser),
-        });
-        confirmResult = { success: true };
+        const result =
+          await issueBillingKeyAndChargeFirstPaymentUseCase.execute({
+            attemptId,
+            userId: currentUser.id,
+            workspaceId,
+            planCode,
+            authKey,
+            customerKey,
+            orderId,
+            orderName: planDetails.orderName,
+            amount,
+            customerEmail: currentUser.email ?? undefined,
+            customerName: deriveDisplayName(currentUser),
+          });
+        confirmResult = {
+          success: true,
+          summary: buildPaymentDoneSummary({
+            planCode: planCode as PlanCode | undefined,
+            amount,
+            approvedAt:
+              typeof result.payment.approvedAt === "string"
+                ? result.payment.approvedAt
+                : null,
+            receiptUrl: extractReceiptUrl(result.payment),
+          }),
+        };
       }
 
       if (
@@ -152,7 +223,16 @@ export default async function PaymentDonePage({
           workspaceId,
           planCode,
         });
-        confirmResult = { success: result.success !== false };
+        confirmResult = {
+          success: result.success !== false,
+          summary: buildPaymentDoneSummary({
+            planCode: planCode as PlanCode | undefined,
+            amount,
+            approvedAt:
+              typeof result.approvedAt === "string" ? result.approvedAt : null,
+            receiptUrl: extractReceiptUrl(result as Record<string, unknown>),
+          }),
+        };
       }
     } catch (error) {
       confirmResult = {
@@ -171,7 +251,15 @@ export default async function PaymentDonePage({
   return (
     <PaymentDoneContent
       profile={toProfile(currentUser)}
-      result={confirmResult ?? { success: true }}
+      result={
+        confirmResult ?? {
+          success: true,
+          summary: buildPaymentDoneSummary({
+            planCode: planCode as PlanCode | undefined,
+            amount,
+          }),
+        }
+      }
     />
   );
 }
